@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumière — handcrafted, small-batch scented candles poured with natural soy wax and pure essential oils. Order online for delivery to your door." />
+  <title>Lumière · Handmade Scented Candles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    ✨ Free local delivery on orders over ₹1500 · Hand-poured fresh to order
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Lumière<span>·</span></a>
+
+      <nav class="nav" id="nav">
+        <a href="#shop">Shop</a>
+        <a href="#story">Our Story</a>
+        <a href="#why">Why Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Small-batch · Hand-poured · Natural soy wax</p>
+        <h1>Light a little<br><em>warmth</em> into every room.</h1>
+        <p class="lede">
+          Lumière candles are crafted by hand in small batches using clean-burning
+          soy wax and pure essential oils — so your home smells like a feeling,
+          not a fragrance.
+        </p>
+        <div class="hero-cta">
+          <a href="#shop" class="btn btn-primary">Shop the Collection</a>
+          <a href="#story" class="btn btn-ghost">Our Story</a>
+        </div>
+        <div class="hero-badges">
+          <span>🌿 100% Soy Wax</span>
+          <span>🤍 Cruelty-Free</span>
+          <span>♻️ Reusable Jars</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1602874801006-e26c4c5b5e6a?auto=format&fit=crop&w=900&q=80" alt="A lit scented candle glowing softly" loading="eager" />
+          <div class="flame"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Lavender Dreams</span>•<span>Vanilla & Amber</span>•<span>Sea Salt Breeze</span>•<span>Sandalwood Nights</span>•<span>Fresh Linen</span>•<span>Rose Garden</span>•<span>Lavender Dreams</span>•<span>Vanilla & Amber</span>•<span>Sea Salt Breeze</span>•<span>Sandalwood Nights</span>•<span>Fresh Linen</span>•<span>Rose Garden</span>•
+    </div>
+  </div>
+
+  <!-- Shop -->
+  <section class="shop" id="shop">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Collection</p>
+        <h2>Find your scent</h2>
+        <p class="section-sub">Each candle burns for 40–50 hours and is poured fresh once you order.</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="floral">Floral</button>
+        <button class="chip" data-filter="woody">Woody</button>
+        <button class="chip" data-filter="fresh">Fresh</button>
+        <button class="chip" data-filter="sweet">Sweet</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"><!-- products injected by JS --></div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story">
+    <div class="container story-inner">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1608181831718-c9ffd8728e4a?auto=format&fit=crop&w=800&q=80" alt="Hands pouring wax into a candle jar" loading="lazy" />
+      </div>
+      <div class="story-text">
+        <p class="eyebrow">Our Story</p>
+        <h2>Made by hand, with a lot of heart.</h2>
+        <p>
+          Lumière began at a kitchen table with one melting pot and a love for
+          quiet, cozy evenings. Every candle is still poured by hand, in small
+          batches, using natural soy wax, lead-free cotton wicks and carefully
+          blended essential oils.
+        </p>
+        <p>
+          No shortcuts, no synthetic overload — just clean, slow-burning candles
+          made to turn an ordinary moment into a ritual.
+        </p>
+        <div class="story-stats">
+          <div><strong>100%</strong><span>Natural soy wax</span></div>
+          <div><strong>40h+</strong><span>Burn time</span></div>
+          <div><strong>1k+</strong><span>Happy homes</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why Lumière</p>
+        <h2>The little things matter</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="feature-icon">🌿</div>
+          <h3>Clean Ingredients</h3>
+          <p>Natural soy wax and pure essential oils — no paraffin, no nasty additives.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔥</div>
+          <h3>Long, Even Burn</h3>
+          <p>Cotton wicks tunnel-free for a clean, soot-free glow that lasts.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎁</div>
+          <h3>Gift-Ready</h3>
+          <p>Beautifully packaged and perfect for gifting — or treating yourself.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">♻️</div>
+          <h3>Reusable Jars</h3>
+          <p>Refill, repurpose or recycle — every jar is made to live a second life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Loved by 1,000+ homes</p>
+        <h2>What people are saying</h2>
+      </div>
+      <div class="review-grid">
+        <blockquote class="review">
+          <div class="stars">★★★★★</div>
+          <p>"The Sandalwood Nights candle is unreal. My whole living room smells like a spa and it lasts for weeks."</p>
+          <cite>— Aisha R.</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="stars">★★★★★</div>
+          <p>"You can tell these are handmade with care. Clean burn, gorgeous jars, and the scent is never overpowering."</p>
+          <cite>— Daniel M.</cite>
+        </blockquote>
+        <blockquote class="review">
+          <div class="stars">★★★★★</div>
+          <p>"Ordered as gifts and everyone asked where they were from. Will absolutely be back."</p>
+          <cite>— Priya S.</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / CTA -->
+  <section class="cta">
+    <div class="container cta-inner">
+      <h2>Get 10% off your first order</h2>
+      <p>Join our list for new scents, slow-living tips and early access to seasonal drops.</p>
+      <form class="newsletter" id="newsletterForm">
+        <input type="email" placeholder="you@email.com" required aria-label="Email address" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <small id="newsletterMsg"></small>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-text">
+        <p class="eyebrow">Say hello</p>
+        <h2>Questions, custom orders or bulk gifting?</h2>
+        <p>We'd love to hear from you. Reach out and we'll get back within 24 hours.</p>
+        <ul class="contact-list">
+          <li>📧 hello@lumierecandles.com</li>
+          <li>📱 +91 98765 43210</li>
+          <li>📍 Hand-poured locally · Ships nationwide</li>
+        </ul>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+          <a href="#" aria-label="Pinterest">Pinterest</a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <input type="text" placeholder="Your name" required />
+        <input type="email" placeholder="Your email" required />
+        <textarea placeholder="Your message" rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <small id="contactMsg"></small>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Lumière<span>·</span></a>
+        <p>Handmade scented candles, poured with love in small batches.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#shop">All Candles</a>
+        <a href="#shop">Best Sellers</a>
+        <a href="#shop">Gift Sets</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#story">Our Story</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Candle Care</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 Lumière Candles. All rights reserved.</span>
+        <span>Made by hand 🤍</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <p class="cart-note">Shipping calculated at checkout · Free over ₹1500</p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Place Order</button>
+    </div>
+  </aside>
+
+  <!-- Checkout / Order Modal -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <h3 id="orderTitle">Complete your order</h3>
+    <p class="modal-sub">Fill in your details — we'll confirm your hand-poured order on WhatsApp.</p>
+    <form class="order-form" id="orderForm">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Full name" required />
+        <input type="tel" name="phone" placeholder="Phone number" required />
+      </div>
+      <input type="email" name="email" placeholder="Email address" required />
+      <textarea name="address" placeholder="Delivery address" rows="3" required></textarea>
+      <textarea name="notes" placeholder="Order notes (optional)" rows="2"></textarea>
+      <div class="order-summary" id="orderSummary"></div>
+      <button type="submit" class="btn btn-primary btn-block">Confirm Order via WhatsApp</button>
+      <p class="modal-fineprint">By placing an order you agree to be contacted to confirm payment & delivery.</p>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
