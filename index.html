@@ -69,8 +69,48 @@
       </div>
       <div class="hero-image">
         <div class="hero-card">
-          <img src="https://images.unsplash.com/photo-1602874801006-e26c4c5b5e6a?auto=format&fit=crop&w=900&q=80" alt="A lit scented candle glowing softly" loading="eager" />
-          <div class="flame"></div>
+          <svg class="hero-illustration" viewBox="0 0 400 500" role="img" aria-label="A lit scented candle glowing softly" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6e7d2"/>
+                <stop offset="1" stop-color="#e6d2b5"/>
+              </linearGradient>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ffdf9e" stop-opacity="0.95"/>
+                <stop offset="55%" stop-color="#f3b25e" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#f3b25e" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="jar" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#c98a5e"/>
+                <stop offset="0.5" stop-color="#e0a878"/>
+                <stop offset="1" stop-color="#b5683f"/>
+              </linearGradient>
+              <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff6d8"/>
+                <stop offset="0.55" stop-color="#f7b733"/>
+                <stop offset="1" stop-color="#e8772e"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="400" height="500" fill="url(#bg)"/>
+            <circle cx="200" cy="250" r="150" fill="url(#glow)"/>
+
+            <!-- jar -->
+            <rect x="132" y="300" width="136" height="150" rx="26" fill="url(#jar)"/>
+            <rect x="132" y="300" width="40" height="150" rx="26" fill="#ffffff" opacity="0.12"/>
+            <ellipse cx="200" cy="302" rx="68" ry="14" fill="#f3ddc2"/>
+            <ellipse cx="200" cy="300" rx="68" ry="13" fill="#efd2ad"/>
+            <text x="200" y="385" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="26" fill="#fff7ec" opacity="0.92">Lumière</text>
+
+            <!-- wick -->
+            <rect x="198.5" y="282" width="3" height="20" rx="1.5" fill="#5c4636"/>
+
+            <!-- flame -->
+            <g class="svg-flame" transform-origin="200px 282px">
+              <path d="M200 232 C214 254 218 270 200 282 C182 270 186 254 200 232 Z" fill="url(#flameG)"/>
+              <path d="M200 252 C208 264 209 274 200 281 C191 274 192 264 200 252 Z" fill="#fff3cf" opacity="0.9"/>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
