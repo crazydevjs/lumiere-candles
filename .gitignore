@@ -10,5 +10,9 @@ desktop.ini
 # Logs
 *.log
 
+# Temp screenshots
+_shot.png
+_screenshot.png
+
 # Node (if added later)
 node_modules/

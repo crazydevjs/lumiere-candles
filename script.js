@@ -10,24 +10,41 @@ const CONFIG = {
   freeShippingOver: 1500,
 };
 
-// ---- Products (edit freely) ----
+// ---- Built-in candle image generator (no internet needed) ----
+// Returns a data-URI SVG of a lit candle in a coloured jar.
+function candleSVG(c1, c2) {
+  const svg =
+`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'>
+<defs>
+<linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f6e7d2'/><stop offset='1' stop-color='#ecdac0'/></linearGradient>
+<radialGradient id='glow' cx='50%' cy='42%' r='50%'><stop offset='0' stop-color='#ffe6ad' stop-opacity='0.9'/><stop offset='60%' stop-color='#f3b25e' stop-opacity='0.25'/><stop offset='100%' stop-color='#f3b25e' stop-opacity='0'/></radialGradient>
+<linearGradient id='jar' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='${c1}'/><stop offset='0.5' stop-color='${c2}'/><stop offset='1' stop-color='${c1}'/></linearGradient>
+<linearGradient id='fl' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff6d8'/><stop offset='0.55' stop-color='#f7b733'/><stop offset='1' stop-color='#e8772e'/></linearGradient>
+</defs>
+<rect width='400' height='400' fill='url(#bg)'/>
+<circle cx='200' cy='180' r='140' fill='url(#glow)'/>
+<rect x='130' y='230' width='140' height='145' rx='24' fill='url(#jar)'/>
+<rect x='130' y='230' width='42' height='145' rx='24' fill='#ffffff' opacity='0.12'/>
+<ellipse cx='200' cy='232' rx='70' ry='13' fill='#f3ddc2'/>
+<ellipse cx='200' cy='230' rx='70' ry='12' fill='#efd2ad'/>
+<rect x='198' y='210' width='4' height='22' rx='2' fill='#5c4636'/>
+<path d='M200 163 C217 187 221 200 200 212 C179 200 183 187 200 163 Z' fill='url(#fl)'/>
+<path d='M200 184 C209 196 210 205 200 211 C190 205 191 196 200 184 Z' fill='#fff3cf' opacity='0.9'/>
+<text x='200' y='312' text-anchor='middle' font-family='Georgia, serif' font-size='20' fill='#fff7ec' opacity='0.92'>Lumière</text>
+</svg>`;
+  return "data:image/svg+xml," + encodeURIComponent(svg);
+}
+
+// ---- Products (all scented candles — edit name / notes / price freely) ----
 const PRODUCTS = [
-  { id: "lavender",   name: "Lavender Dreams",   notes: "Lavender · Chamomile · Vanilla", price: 899,  tag: "Best Seller", cat: "floral",
-    img: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80" },
-  { id: "sandalwood", name: "Sandalwood Nights", notes: "Sandalwood · Cedar · Musk",      price: 1099, tag: "New",         cat: "woody",
-    img: "https://images.unsplash.com/photo-1612198273689-b437f5f3a3a2?auto=format&fit=crop&w=600&q=80" },
-  { id: "seasalt",    name: "Sea Salt Breeze",   notes: "Sea Salt · Sage · Citrus",       price: 949,  tag: "",            cat: "fresh",
-    img: "https://images.unsplash.com/photo-1599446794254-16ca8acd0fd7?auto=format&fit=crop&w=600&q=80" },
-  { id: "vanilla",    name: "Vanilla & Amber",   notes: "Vanilla · Amber · Tonka",        price: 999,  tag: "Best Seller", cat: "sweet",
-    img: "https://images.unsplash.com/photo-1606914469633-bd39206ea739?auto=format&fit=crop&w=600&q=80" },
-  { id: "rose",       name: "Rose Garden",       notes: "Rose · Peony · Geranium",        price: 1049, tag: "",            cat: "floral",
-    img: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80" },
-  { id: "linen",      name: "Fresh Linen",       notes: "Cotton · White Tea · Aloe",      price: 849,  tag: "",            cat: "fresh",
-    img: "https://images.unsplash.com/photo-1574263867128-a3d5c1b1deae?auto=format&fit=crop&w=600&q=80" },
-  { id: "spiced",     name: "Spiced Amber",      notes: "Cinnamon · Clove · Amber",       price: 1099, tag: "",            cat: "sweet",
-    img: "https://images.unsplash.com/photo-1605651531144-51381895e23d?auto=format&fit=crop&w=600&q=80" },
-  { id: "forest",     name: "Forest Pine",       notes: "Pine · Eucalyptus · Moss",       price: 999,  tag: "New",         cat: "woody",
-    img: "https://images.unsplash.com/photo-1547043689-f2c8c4d8a35a?auto=format&fit=crop&w=600&q=80" },
+  { id: "lavender",   name: "Lavender Dreams",   notes: "Lavender · Chamomile · Vanilla", price: 899,  tag: "Best Seller", cat: "floral", img: candleSVG("#7e6aa6", "#a896cf") },
+  { id: "sandalwood", name: "Sandalwood Nights", notes: "Sandalwood · Cedar · Musk",      price: 1099, tag: "New",         cat: "woody",  img: candleSVG("#8a5a3c", "#b3835a") },
+  { id: "seasalt",    name: "Sea Salt Breeze",   notes: "Sea Salt · Sage · Citrus",       price: 949,  tag: "",            cat: "fresh",  img: candleSVG("#4f8a86", "#8cbfba") },
+  { id: "vanilla",    name: "Vanilla & Amber",   notes: "Vanilla · Amber · Tonka",        price: 999,  tag: "Best Seller", cat: "sweet",  img: candleSVG("#c98a5e", "#e2ad7d") },
+  { id: "rose",       name: "Rose Garden",       notes: "Rose · Peony · Geranium",        price: 1049, tag: "",            cat: "floral", img: candleSVG("#b1547a", "#d98aa6") },
+  { id: "linen",      name: "Fresh Linen",       notes: "Cotton · White Tea · Aloe",      price: 849,  tag: "",            cat: "fresh",  img: candleSVG("#7596bb", "#a9c4dd") },
+  { id: "spiced",     name: "Spiced Amber",      notes: "Cinnamon · Clove · Amber",       price: 1099, tag: "",            cat: "sweet",  img: candleSVG("#b5683f", "#db8a52") },
+  { id: "forest",     name: "Forest Pine",       notes: "Pine · Eucalyptus · Moss",       price: 999,  tag: "New",         cat: "woody",  img: candleSVG("#5a7d52", "#88ab78") },
 ];
 
 const money = (n) => CONFIG.currency + n.toLocaleString("en-IN");
@@ -49,8 +66,7 @@ function renderProducts(filter = "all") {
     card.innerHTML = `
       <div class="product-media">
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-        <img src="${p.img}" alt="${p.name} scented candle" loading="lazy"
-             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect width=%22400%22 height=%22400%22 fill=%22%23efe5d6%22/><text x=%2250%25%22 y=%2250%25%22 font-size=%2228%22 fill=%22%23b5683f%22 font-family=%22serif%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>${encodeURIComponent(p.name)}</text></svg>'">
+        <img src="${p.img}" alt="${p.name} scented candle" loading="lazy">
       </div>
       <div class="product-body">
         <h3 class="product-name">${p.name}</h3>
